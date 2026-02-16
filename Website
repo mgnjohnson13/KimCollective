@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Kim Collective - For High Rollers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Great+Vibes&family=Tangerine:wght@400;700&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --cream: #faeaea;
+            --red: #aa1919;
+            --rose: #f0b4bb;
+            --mauve: #c17476;
+            --burgundy: #98333c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: var(--cream);
+            color: var(--burgundy);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header */
+        header {
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .logo-main {
+            font-family: 'Bodoni', serif;
+            font-size: clamp(3rem, 6vw, 5rem);
+            font-weight: 700;
+            color: var(--red);
+            line-height: 0.85;
+            text-align: center;
+        }
+
+        .logo-main .the {
+            font-size: 0.2em;
+            letter-spacing: 10px;
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 700;
+        }
+
+        .logo-main .kim {
+            font-size: 1em;
+            letter-spacing: 8px;
+            display: block;
+            margin-bottom: -1rem;
+            font-weight: 700;
+        }
+
+        .logo-script {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(4rem, 9vw, 7rem);
+            color: var(--red);
+            font-weight: 500;
+            margin-top: -1rem;
+            margin-left: 2rem;
+        }
+
+        .logo-tagline {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(1.8rem, 2vw, 3rem);
+            color: var(--burgundy);
+            margin-top: 7rem;
+            display: flex;
+            align-items: center;
+            gap: -3rem;
+        }
+
+        .logo-tagline .leaf-icon {
+            font-size: 0.8em;
+        }
+
+        /* Hero */
+        .hero {
+            text-align: center;
+            padding: 4rem 0 5rem;
+            border-top: 1px solid rgba(170, 25, 25, 0.2);
+            border-bottom: 1px solid rgba(170, 25, 25, 0.2);
+            margin: 2rem 0;
+        }
+
+        .hero-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            font-family: 'Didone', serif;
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 400;
+            color: var(--burgundy);
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .hero-text {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            color: var(--mauve);
+            font-weight: 300;
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 1rem 3.5rem;
+            background: transparent;
+            color: var(--red);
+            text-decoration: none;
+            border: 2px solid var(--red);
+            font-family: 'Didonee', serif;
+            font-weight: 400;
+            font-size: 0.95rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.4s ease;
+            min-height: 48px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cta-button:hover {
+            background: var(--red);
+            color: var(--cream);
+        }
+
+        .cta-button:active {
+            transform: scale(0.98);
+        }
+
+        /* Features */
+        .features {
+            padding: 5rem 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .feature {
+            text-align: center;
+        }
+
+        .feature-number {
+            font-family: 'Bodoni', serif;
+            font-size: 3rem;
+            color: var(--rose);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .feature h3 {
+            font-family: 'Bodoni', serif;
+            font-size: 1.5rem;
+            color: var(--red);
+            margin-bottom: 1rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .feature p {
+            color: var(--mauve);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        /* Divider */
+        .divider {
+            width: 100px;
+            height: 1px;
+            background: var(--red);
+            margin: 4rem auto;
+            position: relative;
+        }
+
+        .divider::before {
+            content: '🎲';
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--cream);
+            padding: 0 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Philosophy Section */
+        .philosophy {
+            text-align: center;
+            padding: 4rem 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .philosophy h2 {
+            font-family: 'Great Vibes', cursive;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            color: var(--red);
+            margin-bottom: 2rem;
+            font-weight: 400;
+        }
+
+        .philosophy p {
+            font-size: 1.2rem;
+            color: var(--mauve);
+            line-height: 2;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Access Section */
+        .access {
+            background: white;
+            padding: 5rem 3rem;
+            text-align: center;
+            margin: 4rem 0;
+            border: 1px solid var(--rose);
+        }
+
+        .access h2 {
+            font-family: 'Bodoni', serif;
+            font-size: clamp(2rem, 4vw, 3rem);
+            color: var(--red);
+            margin-bottom: 1.5rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .access p {
+            font-size: 1.2rem;
+            color: var(--mauve);
+            margin-bottom: 3rem;
+            font-style: italic;
+        }
+
+        .instagram-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 1.2rem 3rem;
+            background: transparent;
+            color: var(--red);
+            text-decoration: none;
+            border: 2px solid var(--red);
+            font-family: 'Didone', serif;
+            font-weight: 400;
+            font-size: 1rem;
+            letter-spacing: 2px;
+            transition: all 0.4s ease;
+            min-height: 48px;
+            justify-content: center;
+        }
+
+        .instagram-link:hover {
+            background: var(--red);
+            color: var(--cream);
+        }
+
+        .instagram-link:active {
+            transform: scale(0.98);
+        }
+
+        .instagram-icon {
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 0 3rem;
+            border-top: 1px solid rgba(170, 25, 25, 0.2);
+        }
+
+        .footer-logo {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5rem;
+            color: var(--red);
+            margin-bottom: 1.5rem;
+        }
+
+        footer p {
+            color: var(--mauve);
+            font-size: 0.95rem;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                padding: 1.5rem;
+            }
+
+            header {
+                padding: 2rem 0 1.5rem;
+            }
+
+            .logo-main .the {
+                letter-spacing: 8px;
+            }
+
+            .logo-main .kim {
+                letter-spacing: 4px;
+            }
+
+            .logo-script {
+                margin-left: 0;
+            }
+
+            .logo-tagline {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 2.5rem 0 3rem;
+                margin: 1.5rem 0;
+            }
+
+            .hero-text {
+                margin-bottom: 2rem;
+            }
+
+            .cta-button {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+                padding: 1rem 2rem;
+            }
+
+            .features {
+                padding: 3rem 0;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+
+            .feature {
+                padding: 0 1rem;
+            }
+
+            .divider {
+                margin: 3rem auto;
+            }
+
+            .philosophy {
+                padding: 3rem 0;
+            }
+
+            .philosophy p {
+                font-size: 1.1rem;
+            }
+
+            .access {
+                padding: 3rem 2rem;
+                margin: 3rem 0;
+            }
+
+            .access h2 {
+                font-size: clamp(1.8rem, 6vw, 2.5rem);
+            }
+
+            .access p {
+                font-size: 1.1rem;
+                margin-bottom: 2rem;
+            }
+
+            .instagram-link {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+                padding: 1rem 2rem;
+                font-size: 0.95rem;
+            }
+
+            footer {
+                padding: 3rem 0 2rem;
+            }
+
+            .footer-logo {
+                font-size: 2rem;
+            }
+
+            footer p {
+                font-size: 0.9rem;
+                padding: 0 1rem;
+            }
+        }
+
+        /* Extra small mobile devices */
+        @media (max-width: 480px) {
+            .logo-main .the {
+                letter-spacing: 6px;
+            }
+
+            .logo-main .kim {
+                letter-spacing: 2px;
+            }
+
+            .feature-number {
+                font-size: 2.5rem;
+            }
+
+            .feature h3 {
+                font-size: 1.3rem;
+            }
+
+            .feature p {
+                font-size: 1rem;
+            }
+        }
+
+        /* Subtle animations */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .feature {
+            animation: fadeIn 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .feature:nth-child(1) { animation-delay: 0.1s; }
+        .feature:nth-child(2) { animation-delay: 0.2s; }
+        .feature:nth-child(3) { animation-delay: 0.3s; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-main">
+                    <span class="the">THE</span>
+                    <span class="kim">KIM</span>
+                </div>
+                <div class="logo-script">Collective.</div>
+                <div class="logo-tagline">
+                    <span class="leaf-icon"></span>
+                    <span>for high rollers</span>
+                    <span></span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Curated Excellence</h1>
+                <p class="hero-text">
+                    A private sanctuary for those who appreciate the extraordinary. 
+                    Discretion. Quality. Refinement.
+                </p>
+                <a href="https://www.instagram.com/_koko.kawa/" target="_blank" class="cta-button">Request Access</a>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section class="features">
+            <div class="features-grid">
+                <div class="feature">
+                    <div class="feature-number">I</div>
+                    <h3>Exclusive Selection</h3>
+                    <p>Meticulously sourced strains reserved for discerning members. Each product tells a story of craft and care.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-number">II</div>
+                    <h3>Private Experience</h3>
+                    <p>Membership-only access ensures intimacy and discretion. Your journey with us remains yours alone.</p>
+                </div>
+
+                <div class="feature">
+                    <div class="feature-number">III</div>
+                    <h3>Elevated Standards</h3>
+                    <p>We don't compromise. Every detail, from sourcing to delivery, reflects our commitment to excellence.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Philosophy Section -->
+        <section class="philosophy">
+            <h2>Our Philosophy</h2>
+            <p>
+                The Kim Collective was born from a simple belief: cannabis culture deserves elegance. 
+                We curate experiences, not transactions. Each strain in our collection has been chosen 
+                for its character, its story, and its ability to elevate your moment.
+            </p>
+            <p>
+                This is not mass market. This is intentional. Refined. Yours.
+            </p>
+        </section>
+
+        <div class="divider"></div>
+
+        <!-- Access Section -->
+        <section id="access" class="access">
+            <h2>Join The Collective</h2>
+            <p>Membership is by invitation. Follow us to stay connected.</p>
+            <a href="https://www.instagram.com/_koko.kawa/" target="_blank" class="instagram-link">
+                <span class="instagram-icon">📸</span>
+                <span>@_koko.kawa</span>
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <div class="footer-logo">The Kim Collective</div>
+            <p>&copy; 2026 The Kim Collective</p>
+            <p>For adults 21+. Please consume responsibly.</p>
+            <p style="margin-top: 1.5rem; font-size: 0.85rem; font-style: italic;">Discretion assured. Excellence guaranteed.</p>
+        </footer>
+    </div>
+</body>
+</html>
